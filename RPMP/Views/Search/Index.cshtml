@@ -1,0 +1,62 @@
+﻿@model List<RPMP.Models.ResearchPaper>
+
+@{
+    ViewData["Title"] = "Search Papers";
+    var categories = ViewBag.Categories as List<RPMP.Models.Category>;
+}
+
+<h2>Search Research Papers</h2>
+
+<form asp-controller="Search" asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-auto">
+        <input type="text" name="searchTerm" class="form-control" placeholder="Search by title or author" value="@ViewBag.SearchTerm" style="width: 280px;" />
+    </div>
+    <div class="col-auto">
+        <select name="categoryId" class="form-control" style="width: 200px;">
+            <option value="">All Categories</option>
+            @if (categories != null)
+            {
+                @foreach (var cat in categories)
+                {
+                    if (ViewBag.SelectedCategoryId != null && (int)ViewBag.SelectedCategoryId == cat.CategoryId)
+                    {
+                        <option value="@cat.CategoryId" selected>@cat.CategoryName</option>
+                    }
+                    else
+                    {
+                        <option value="@cat.CategoryId">@cat.CategoryName</option>
+                    }
+                }
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>No approved papers found. You can also <a asp-controller="Explore" asp-action="Index">explore papers from arXiv</a>.</p>
+}
+else
+{
+    @foreach (var paper in Model)
+    {
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                @if (paper.IsExternal)
+                {
+                    <span class="badge bg-dark mb-2">arXiv</span>
+                }
+                <h5 class="card-title">@paper.Title</h5>
+                <h6 class="card-subtitle mb-2 text-muted">
+                    By @paper.DisplayAuthors | @paper.CategoryName | @paper.UploadDate.ToString("dd MMM yyyy")
+                </h6>
+                <p class="card-text">@paper.Abstract</p>
+                <a asp-controller="Paper" asp-action="Details" asp-route-id="@paper.PaperId" class="btn btn-outline-primary btn-sm">View Details</a>
+                <a href="@paper.FilePath" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">@(paper.IsExternal ? "Open PDF" : "Download PDF")</a>
+            </div>
+        </div>
+    }
+}

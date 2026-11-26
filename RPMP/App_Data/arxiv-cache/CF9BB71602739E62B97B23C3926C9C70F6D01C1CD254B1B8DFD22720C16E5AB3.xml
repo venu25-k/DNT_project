@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Mvw/sf/gadmFYoMhXQ0kWXCJExQ</id>
+  <title>arXiv Query: search_query=all:internet AND all:of AND all:things&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-24T03:30:29Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:internet+AND+(all:of+AND+all:things)&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2007.00894v1</id>
+    <title>Decentralized Blockchain for Privacy-Preserving Large-Scale Contact Tracing</title>
+    <updated>2020-07-02T05:46:34Z</updated>
+    <link href="https://arxiv.org/abs/2007.00894v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.00894v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Activity-tracking applications and location-based services using short-range communication (SRC) techniques have been abruptly demanded in the COVID-19 pandemic, especially for automated contact tracing. The attention from both public and policy keeps raising on related practical problems, including \textit{1) how to protect data security and location privacy? 2) how to efficiently and dynamically deploy SRC Internet of Thing (IoT) witnesses to monitor large areas?} To answer these questions, in this paper, we propose a decentralized and permissionless blockchain protocol, named \textit{Bychain}. Specifically, 1) a privacy-preserving SRC protocol for activity-tracking and corresponding generalized block structure is developed, by connecting an interactive zero-knowledge proof protocol and the key escrow mechanism. As a result, connections between personal identity and the ownership of on-chain location information are decoupled. Meanwhile, the owner of the on-chain location data can still claim its ownership without revealing the private key to anyone else. 2) An artificial potential field-based incentive allocation mechanism is proposed to incentivize IoT witnesses to pursue the maximum monitoring coverage deployment. We implemented and evaluated the proposed blockchain protocol in the real-world using the Bluetooth 5.0. The storage, CPU utilization, power consumption, time delay, and security of each procedure and performance of activities are analyzed. The experiment and security analysis is shown to provide a real-world performance evaluation.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-02T05:46:34Z</published>
+    <arxiv:comment>16 pages, 22 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Wenzhe Lv</name>
+    </author>
+    <author>
+      <name>Sheng Wu</name>
+    </author>
+    <author>
+      <name>Chunxiao Jiang</name>
+    </author>
+    <author>
+      <name>Yuanhao Cui</name>
+    </author>
+    <author>
+      <name>Xuesong Qiu</name>
+    </author>
+    <author>
+      <name>Yan Zhang</name>
+    </author>
+  </entry>
+</feed>

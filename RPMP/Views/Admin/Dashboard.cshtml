@@ -1,0 +1,256 @@
+﻿@model RPMP.Models.DashboardViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var stats = Model.Stats;
+    var inv = CultureInfo.InvariantCulture;
+
+    var statusData = new[]
+    {
+        new { Label = "Approved", Value = stats["Approved"], Color = "#38a169" },
+        new { Label = "Pending", Value = stats["Pending"], Color = "#f6ad55" },
+        new { Label = "Rejected", Value = stats["Rejected"], Color = "#e53e3e" }
+    };
+
+    int statusTotal = statusData.Sum(s => s.Value);
+    double cumulative = 0;
+
+    int reviewed = stats["Approved"] + stats["Rejected"];
+    int approvalRate = reviewed == 0 ? 0 : (int)Math.Round(stats["Approved"] * 100.0 / reviewed);
+
+    int maxMonth = Math.Max(1, Model.Months.Max(m => m.Value + m.Value2));
+    int maxCategory = Model.Categories.Count == 0 ? 1 : Math.Max(1, Model.Categories.Max(c => c.Value));
+    int maxViewed = Model.TopViewed.Count == 0 ? 1 : Math.Max(1, Model.TopViewed.Max(c => c.Value));
+    int maxRole = Math.Max(1, Model.Roles.Max(c => c.Value));
+}
+
+<h2>Admin Dashboard</h2>
+
+<div class="row mt-4">
+    <div class="col-6 col-md-2 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Total Papers</h6>
+                <h3>@stats["Total"]</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Pending</h6>
+                <h3 class="text-warning">@stats["Pending"]</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Approved</h6>
+                <h3 class="text-success">@stats["Approved"]</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Rejected</h6>
+                <h3 class="text-danger">@stats["Rejected"]</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Total Users</h6>
+                <h3>@stats["TotalUsers"]</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p class="mt-2 mb-4">
+    <a asp-controller="Admin" asp-action="Papers" class="btn btn-outline-primary btn-sm">Manage Papers</a>
+    <a asp-controller="Admin" asp-action="Categories" class="btn btn-outline-primary btn-sm">Manage Categories</a>
+    <a asp-controller="Admin" asp-action="Users" class="btn btn-outline-primary btn-sm">View Users</a>
+</p>
+
+<h4 class="section-title">Portal progress</h4>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title">Papers by status</h6>
+
+                <div style="position: relative; max-width: 200px; margin: 0.5rem auto;">
+                    <svg viewBox="0 0 42 42" style="display: block; width: 100%;">
+                        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#e9ecef" stroke-width="6"></circle>
+                        @if (statusTotal > 0)
+                        {
+                            foreach (var s in statusData)
+                            {
+                                double pct = s.Value * 100.0 / statusTotal;
+                                string dash = pct.ToString("0.####", inv) + " " + (100 - pct).ToString("0.####", inv);
+                                string offset = (125 - cumulative).ToString("0.####", inv);
+
+                                <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="@s.Color" stroke-width="6" stroke-dasharray="@dash" stroke-dashoffset="@offset"></circle>
+
+                                cumulative += pct;
+                            }
+                        }
+                    </svg>
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; color: #1e3a5f;">@statusTotal</div>
+                </div>
+
+                @if (statusTotal == 0)
+                {
+                    <p class="text-center text-muted small">No papers yet.</p>
+                }
+
+                <div class="mt-3">
+                    @foreach (var s in statusData)
+                    {
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span><span style="display: inline-block; width: 12px; height: 12px; background: @s.Color; border-radius: 2px;"></span> @s.Label</span>
+                            <strong>@s.Value</strong>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title">Papers added per month (last 6 months)</h6>
+
+                <div class="d-flex align-items-end justify-content-around" style="height: 210px;">
+                    @foreach (var m in Model.Months)
+                    {
+                        int studentHeight = (int)Math.Round(m.Value * 150.0 / maxMonth);
+                        int arxivHeight = (int)Math.Round(m.Value2 * 150.0 / maxMonth);
+
+                        <div class="text-center" style="width: 14%;">
+                            <div class="small fw-bold">@(m.Value + m.Value2)</div>
+                            <div style="height: @(arxivHeight)px; background: #1e3a5f;" title="Opened from arXiv: @m.Value2"></div>
+                            <div style="height: @(studentHeight)px; background: #4299e1;" title="Student uploads: @m.Value"></div>
+                            <div class="small text-muted mt-1">@m.Label</div>
+                        </div>
+                    }
+                </div>
+
+                <div class="small mt-3">
+                    <span style="display: inline-block; width: 12px; height: 12px; background: #4299e1; border-radius: 2px;"></span> Student uploads
+                    &nbsp;&nbsp;
+                    <span style="display: inline-block; width: 12px; height: 12px; background: #1e3a5f; border-radius: 2px;"></span> Opened from arXiv
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title">Papers by category</h6>
+
+                @if (Model.Categories.Count == 0)
+                {
+                    <p class="text-muted small">No papers yet.</p>
+                }
+
+                @foreach (var item in Model.Categories)
+                {
+                    int width = (int)Math.Round(item.Value * 100.0 / maxCategory);
+
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between small">
+                            <span>@item.Label</span>
+                            <strong>@item.Value</strong>
+                        </div>
+                        <div class="progress" style="height: 14px;">
+                            <div class="progress-bar" style="width: @(width)%;"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title">Most viewed papers</h6>
+
+                @if (Model.TopViewed.Count == 0)
+                {
+                    <p class="text-muted small">No paper has been viewed yet.</p>
+                }
+
+                @foreach (var item in Model.TopViewed)
+                {
+                    int width = (int)Math.Round(item.Value * 100.0 / maxViewed);
+
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between small">
+                            <span>@item.Label</span>
+                            <strong>@item.Value views</strong>
+                        </div>
+                        <div class="progress" style="height: 14px;">
+                            <div class="progress-bar bg-info" style="width: @(width)%;"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title">Users by role</h6>
+
+                @foreach (var item in Model.Roles)
+                {
+                    int width = (int)Math.Round(item.Value * 100.0 / maxRole);
+
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between small">
+                            <span>@item.Label</span>
+                            <strong>@item.Value</strong>
+                        </div>
+                        <div class="progress" style="height: 14px;">
+                            <div class="progress-bar bg-secondary" style="width: @(width)%;"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="card-title">Approval rate</h6>
+
+                @if (reviewed == 0)
+                {
+                    <p class="text-muted small">No paper has been reviewed yet.</p>
+                }
+                else
+                {
+                    <div class="progress" style="height: 28px;">
+                        <div class="progress-bar bg-success" style="width: @(approvalRate)%;">@approvalRate%</div>
+                    </div>
+                    <p class="small text-muted mt-2 mb-0">@stats["Approved"] approved out of @reviewed reviewed papers.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

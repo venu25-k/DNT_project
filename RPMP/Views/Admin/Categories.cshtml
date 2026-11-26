@@ -1,0 +1,44 @@
+﻿@model List<RPMP.Models.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<h2>Manage Categories</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-@(TempData["MessageType"] ?? "info")">@TempData["Message"]</div>
+}
+
+<form asp-controller="Admin" asp-action="AddCategory" method="post" class="row g-2 mb-4">
+    <div class="col-auto">
+        <input type="text" name="categoryName" class="form-control" placeholder="New category name" maxlength="100" required />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Add Category</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Category Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>@cat.CategoryName</td>
+                <td>
+                    <form asp-controller="Admin" asp-action="DeleteCategory" method="post" onsubmit="return confirm('Delete this category?');">
+                        <input type="hidden" name="categoryId" value="@cat.CategoryId" />
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

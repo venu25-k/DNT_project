@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/xn611ryeCDnDvmVYOJ6SWZuh1qk</id>
+  <title>arXiv Query: search_query=cat:cs.AI&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-24T03:03:53Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.AI&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>214437</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29243v1</id>
+    <title>Seeing Is Not Acting: WARD Diagnoses the Evidence-to-State-to-Action Gap in Longitudinal Clinical Agents</title>
+    <updated>2026-11-22T05:30:24Z</updated>
+    <link href="https://arxiv.org/abs/2611.29243v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29243v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models for longitudinal clinical care must revise their assessments and actions as patient information accumulates. However, benchmarks centered on isolated responses or final task outcomes provide limited insight into intermediate failures in evidence use, state updating, and action selection. We introduce WARD, a benchmark for evaluating how clinical agents translate accumulating evidence into patient-state judgments and timely, safe actions. WARD comprises 4,560 clinical tasks across seven clinical output domains, organized into 240 checkpoints from 40 longitudinal clinical trajectories spanning 95 hospitalizations. Its Longitudinal Track evaluates these tasks under controlled cumulative evidence. Its Interactive Track evaluates end-to-end, tool-mediated clinical management across 271 verifiable evidence items and 141 reference transitions. Across 12 models with scorable checkpoint outputs, evidence recognition consistently outpaces downstream state and action decisions, with linked-evidence nonresponse reaching 74.47--90.90\%. Models also struggle to retain and update information over time, while in the Interactive Track only 11.46\% of executed actions advance a reference transition. These results reveal a persistent evidence-to-state-to-action gap and highlight the need for process-level evaluation of longitudinal clinical agents.Code and data: https://github.com/Dingsuper-creator/WARD.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T05:30:24Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Chao Ding</name>
+    </author>
+    <author>
+      <name>Yidong Jiang</name>
+    </author>
+    <author>
+      <name>Junzhi Ning</name>
+    </author>
+    <author>
+      <name>Juncheng Wu</name>
+    </author>
+    <author>
+      <name>Yuhan Wang</name>
+    </author>
+    <author>
+      <name>Renjie Lu</name>
+    </author>
+    <author>
+      <name>Minjia Yuan</name>
+    </author>
+    <author>
+      <name>Gaopeng Wang</name>
+    </author>
+    <author>
+      <name>Liyang Wang</name>
+    </author>
+    <author>
+      <name>Pengcheng Chen</name>
+    </author>
+    <author>
+      <name>Dong Yin</name>
+    </author>
+    <author>
+      <name>Meiping Wang</name>
+    </author>
+    <author>
+      <name>Jinru Ding</name>
+    </author>
+    <author>
+      <name>Yuyin Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29238v1</id>
+    <title>GameAnything: From Any Inspirations to Playable Game Worlds</title>
+    <updated>2026-11-22T05:17:35Z</updated>
+    <link href="https://arxiv.org/abs/2611.29238v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29238v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AI-driven game development holds the potential to transform diverse human inspirations into interactive experiences. However, existing systems and benchmarks primarily focus on explicit development specifications, with limited support for adapting multimodal references and evaluating actual gameplay experiences. We introduce GameAnything, an open-source agentic platform that transforms multimodal inspirations into playable extensions of existing games through iterative development. GameAnything integrates coding agents with an independent playtesting critic, persistent development state, and reusable experience memory to support continuous refinement. We further present GameAnything-Bench, a benchmark spanning diverse reference modalities, game creation objectives, and gaming environments, with exploratory gameplay testing to assess both functional correctness and gameplay quality. Evaluations of nine coding agent configurations reveal that current agents can adapt reference content but still struggle with playable interactions and precise modifications. Moreover, multimodal references improve content fidelity, while iterative refinement yields substantial but varying improvements across agents. These findings highlight both the potential and remaining challenges of inspiration-driven game development.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T05:17:35Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Wenyi Wu</name>
+    </author>
+    <author>
+      <name>Siqi Liu</name>
+    </author>
+    <author>
+      <name>Yuru Feng</name>
+    </author>
+    <author>
+      <name>Zixuan Song</name>
+    </author>
+    <author>
+      <name>Aayush Salvi</name>
+    </author>
+    <author>
+      <name>Sibo Zhu</name>
+    </author>
+    <author>
+      <name>Kun Zhou</name>
+    </author>
+    <author>
+      <name>Biwei Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29226v1</id>
+    <title>Tenlai-TTS 2.0: Continuous-Representation LLM-Based TTS System with End-to-End Training</title>
+    <updated>2026-11-22T04:58:09Z</updated>
+    <link href="https://arxiv.org/abs/2611.29226v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29226v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autoregressive text-to-speech (TTS) with continuous speech latents avoids quantization-induced information loss, but typically relies on a latent space that is learned separately and then frozen before language-model training. Such a space must satisfy two competing requirements: it must retain enough acoustic detail for high-fidelity reconstruction, yet be sufficiently structured and regularized to support autoregressive prediction by a language model. We present Tenlai-TTS 2.0, which learns continuous speech representations through end-to-end training to balance acoustic detail with autoregressive predictability. The model comprises a speech encoder with a capacity-controlled Gaussian bottleneck, a large language model (LLM) with an autoregressive diffusion transformer (AR-DiT) head, a flow-matching (FM) mel-spectrogram decoder, and a multi-task recognition model (RM). With energy normalization and fixed-variance Gaussian noise, the bottleneck has a closed-form upper bound on its information rate. Through joint optimization with reconstruction, recognition, and next-patch prediction objectives, we learn continuous speech representations that suit all three tasks and train the LLM and AR-DiT for autoregressive generation. The LLM and AR-DiT are further optimized using differentiable reconstruction and recognition feedback on their predicted latents through the FM decoder and RM. On Seed-TTS-eval, this feedback-based optimization reduces character error rate (CER) from 0.82% to 0.74% on test-zh and from 8.32% to 7.08% on test-hard-zh, and word error rate (WER) from 1.32% to 1.27% on test-en, compared with joint training alone. Subsequent reinforcement learning further reduces CER to 6.29% on test-hard-zh and WER to 1.08% on test-en, with speaker similarity scores of 0.811, 0.766, and 0.784 on test-zh, test-en, and test-hard-zh, respectively.</summary>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T04:58:09Z</published>
+    <arxiv:primary_category term="cs.SD"/>
+    <author>
+      <name>Changfeng Gao</name>
+    </author>
+    <author>
+      <name>Yong Ren</name>
+    </author>
+    <author>
+      <name>Jun Yuan</name>
+    </author>
+    <author>
+      <name>Zhengkun Tian</name>
+    </author>
+    <author>
+      <name>Ye Bai</name>
+    </author>
+    <author>
+      <name>Zhao You</name>
+    </author>
+    <author>
+      <name>Shidong Shang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29218v1</id>
+    <title>Ego-HMB: Human Motion Bridging from Egocentric Images via A Motion Bridge Diffusion Model</title>
+    <updated>2026-11-22T04:34:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.29218v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29218v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce Egocentric Human Motion Bridging, a task that generates a coherent 3D human motion sequence from two endpoint egocentric images. Unlike conventional motion in-betweening, which requires structured 3D endpoint poses, this setting uses raw first-person observations available from wearable devices in VR/AR and robotics. It presents challenges due to viewpoint variations, partial body visibility, and temporal ambiguity under cross-modal endpoint constraints. To address these challenges, we propose Ego-HMB, a unified diffusion-based framework that learns endpoint pose estimation and temporally consistent motion infilling within a single model through two training stages. First, Egocentric-to-Canonical Pretraining uses a hierarchical curriculum with progressively increasing temporal spans to strengthen endpoint pose priors. Second, Motion Bridge Diffusion Training incorporates endpoint and physics awareness, diffusing from neighboring poses to promote temporal continuity while preserving global endpoint constraints. Extensive experiments compare our approach with one-stage methods that directly generate motion from two egocentric images and two-stage pipelines that combine endpoint pose estimation with motion interpolation. Ego-HMB consistently outperforms these baselines in endpoint accuracy and motion generation quality. Code is available at https://github.com/gaogehan/Ego-HMB.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T04:34:37Z</published>
+    <arxiv:comment>Accepted at NeurIPS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Gaoge Han</name>
+    </author>
+    <author>
+      <name>Yongkang Cheng</name>
+    </author>
+    <author>
+      <name>Shaoli Huang</name>
+    </author>
+    <author>
+      <name>Jing Zhang</name>
+    </author>
+    <author>
+      <name>Mingming Gong</name>
+    </author>
+    <author>
+      <name>Fakhri Karray</name>
+    </author>
+    <author>
+      <name>Tongliang Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29193v1</id>
+    <title>Direct Feedback Policy Optimization for AI Coding Agents</title>
+    <updated>2026-11-22T03:36:09Z</updated>
+    <link href="https://arxiv.org/abs/2611.29193v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29193v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AI coding agents generate, modify, and validate code through multi-turn interactions. Existing reinforcement learning methods often rely on sparse terminal rewards, making it difficult to assess how intermediate decisions affect task outcomes, and group-relative methods also require repeated sampling for each task. We propose Direct Feedback Policy Optimization (DFPO), a single-trajectory reinforcement learning algorithm that trains directly from a single trajectory. DFPO achieves higher task resolution rates than GSPO under matched base models and execution harnesses.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T03:36:09Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Fei Ding</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29180v1</id>
+    <title>loopxDINO: Dense Visual Prediction via Iterative Latent Reasoning</title>
+    <updated>2026-11-22T03:19:00Z</updated>
+    <link href="https://arxiv.org/abs/2611.29180v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29180v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Standard dense visual prediction architectures scale representation capacity by stacking deep feedforward decoders (6-16 transformer layers with 50M-200M parameters). This explicit layer stacking brings substantial activation memory overhead during backpropagation, requires high off-chip memory bandwidth for non-tied weights, and uses static computational allocation that cannot adapt to spatial image complexity.
+  We propose loopxDINO, which replaces physical decoder depth with iterative latent reasoning. It has two decoupled components: (1) a frozen DINOv2-Base backbone extracting spatial features in one forward pass and caching static Key-Value representations in GPU memory; (2) a compact weight-tied Looped Cross-Attention Decoder (7.96M core, 14.85M total trainable parameters) that recurrently updates queries across T iterations. Recurrence is stabilized by step-conditioned adaLN, LayerNorm-based hyper-ellipsoid manifold regularization, and learnable residual contraction damping. Intermediate mask predictions are fed back as spatial attention biases to guide queries toward ambiguous contours with no extra parameters.
+  On Pascal VOC 2012 semantic segmentation with a single RTX 5060 Ti 16GB GPU, loopxDINO (T=2) achieves 85.66% mIoU and 65.01% Boundary IoU. It outperforms 6-layer DINO-Trans6L (54.06M params) by +1.09% mIoU and +7.41% Boundary IoU with 72.5% fewer parameters. Compared to 4-layer DINO-FCN4L probe (2.43M params, 83.82% mIoU), loopxDINO improves boundary delineation by +6.43% bIoU and occlusion resilience by +6.76% mIoU (60% patch masking). With Adaptive Computation Time (ACT), it reaches 87.3 FPS and retains 29.64% mIoU under 60% occlusion (+5.83% over DINO-Trans6L).
+  Source code, pre-trained weights and evaluation suites are open-sourced under Apache 2.0 at https://github.com/loopxDINO/loopxDINO</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T03:19:00Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xiangjing An</name>
+    </author>
+    <author>
+      <name>Zhibin Jiao</name>
+    </author>
+    <author>
+      <name>Aiting Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29178v1</id>
+    <title>On Adaptive Step Sizes for Eligibility Traces in Deep Reinforcement Learning</title>
+    <updated>2026-11-22T03:15:55Z</updated>
+    <link href="https://arxiv.org/abs/2611.29178v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29178v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many deep reinforcement learning (RL) algorithms store agent-environment interactions in a replay buffer and later learn by sampling transitions from it. However, this approach can be memory-inefficient and can delay learning because the agent can learn from a transition only when the buffer samples it. Additionally, most of these methods use one-step or short multi-step temporal-difference (TD) updates, which are slow at credit assignment. An alternative approach is to learn from the stream of observations as they arrive without relying on a buffer. Eligibility-trace algorithms allow these incremental updates and can also assign credit over many steps. These algorithms were common with linear function approximation but have only recently been used in deep RL. Basic questions, such as how to use vector step sizes with eligibility traces in the deep RL setting, remain open. In this work, we first show that adaptive vector step sizes must be part of the eligibility trace to keep the equivalence between the forward and backward views. We then show that the step sizes of common optimizers, such as Adam, do not have an online backward view. We introduce a new optimizer, Function-Space Distance (FSD), that maintains the forward-backward equivalence. We test four eligibility-trace algorithms covering semi-gradient and gradient TD updates, as well as value-based and actor-critic methods. We show that FSD performs better than SGD or naively applied Adam. The resulting algorithms outperform or match other streaming methods and are comparable to or better than PPO, which uses a buffer, in most environments. Code available at https://github.com/esraaelelimy/ada_traces</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T03:15:55Z</published>
+    <arxiv:comment>Accepted at NeurIPS 2026. Code: https://github.com/esraaelelimy/ada_traces</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Esraa Elelimy</name>
+    </author>
+    <author>
+      <name>Martha White</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29171v1</id>
+    <title>What Makes Recurrence Generalize Across Lengths?</title>
+    <updated>2026-11-22T03:08:21Z</updated>
+    <link href="https://arxiv.org/abs/2611.29171v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29171v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-step reasoning requires models to preserve and update intermediate information as computation unfolds. State tracking captures this fundamental requirement, but models that succeed within a fixed range of state transitions may not generalize when substantially more updates are required. Recurrent Transformers offer a natural mechanism for addressing this challenge by repeatedly applying shared Transformer blocks, allowing computation to scale with problem length. We study when such recurrent computation generalizes beyond the training range in a controlled state-tracking task, varying operation representation, positional encoding, and recurrent capacity. We find that recurrence alone is insufficient: multi-token template representations and absolute positional encoding can severely limit extrapolation, whereas atomic operation representations enable substantially stronger length generalization. The effect of positional structure also varies with recurrent depth, with periodic positional encoding achieving the strongest mean performance at greater recurrent depth. Most importantly, scaling the recurrent operator extends the extrapolation horizon, reaching 35.1% exact-match accuracy on sequences of 20-40 operations after training only on 2-10, while substantially larger fixed-depth Transformers remain at 0%. Additional recurrent computation at test time can extend the range over which the model generalizes, but does not eliminate failure on much longer sequences. These results suggest that recurrent computation can support length-generalizable state tracking, but that its effectiveness depends critically on whether the learned computation remains reusable across sequence lengths.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T03:08:21Z</published>
+    <arxiv:comment>Accepted at NeurIPS 2026 Workshop on AXIOM: Foundations of Efficient Deep Learning</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yoonsung Jung</name>
+    </author>
+    <author>
+      <name>Sunghun Jung</name>
+    </author>
+    <author>
+      <name>Louise Nayeong Koh</name>
+    </author>
+    <author>
+      <name>Yongjun Choi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29162v1</id>
+    <title>Fixed or Deleted? External Feedback Lets Cheaper AI Coding Agents Repair Rule Violations</title>
+    <updated>2026-11-22T02:44:10Z</updated>
+    <link href="https://arxiv.org/abs/2611.29162v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29162v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many defects violate project rules that the code itself does not reveal, such as layering constraints or required tests. We study whether LLM coding agents repair such violations better when an external checker reports them, with their location and a repair goal. Three models, a small, medium and large model, driven by an AI agent, worked on 25 pull requests with 31 planted defects in ten open-source projects, plus 5 correct controls, five times alone and five times with findings from CodeAssure (CA), a commercial checker. We also compare with GitHub Copilot code review, and compare CodeAssure's detection with nine free static-analysis tools run out of the box, including Semgrep and SonarQube Community. Counting a run as repaired only when the repaired code also compiles and keeps its feature, CA findings raised the repair rate from 26% to 69% for the smallest model, from 46% to 90% for the medium model and from 45% to 93% for the largest model (pull-request-level p &lt; 0.001), and from 39% to 84% over all runs. Every Java, TypeScript and Python repair compiled. We found that agents often cleared a defect by deleting a newly added file. Metrics based on whether the defect is gone count feature deletion as a success. The largest model alone did so in 44 of 125 runs. CA includes a check for deleted files that largely prevents this. In an ablation with the check turned off, removals rose from 9 to 65 out of 375 runs and the repair rate fell to 54% (small), 70% (medium) and 85% (large model). The CA workflow also outperformed Copilot code review (p &lt; 0.001). Together, the free tools detected 8 of the 31 defects, and CA detected all 31. With CA, the medium model repaired 90% of runs, against 45% for the largest model alone, at about one fifth of the mean cost per run ($0.17 against $0.91).</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T02:44:10Z</published>
+    <arxiv:comment>14 pages, 9 tables. Data and analysis code: https://github.com/CodeAssureLabs/external-feedback-coding-agents v2: adds a build and feature check of all scored repairs (Section 4.6); corrects the scoring of one pull request</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Laura Wynter</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29155v1</id>
+    <title>ContextFact: Remembering Facts in Context for Long-Term Conversational Agents</title>
+    <updated>2026-11-22T02:25:07Z</updated>
+    <link href="https://arxiv.org/abs/2611.29155v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29155v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agents built on large language models must maintain continuity across repeated interactions with users. However, long-term conversations scatter facts across turns and sessions, making it difficult to retrieve the right evidence with enough context. Memory for such conversations must therefore preserve facts with their context while keeping evidence selectively accessible. We first study how memory construction and retrieval-unit boundaries affect answerability and evidence access. Reading the entire memory bank reveals gaps that cannot be resolved by retrieval selection alone, showing that some context must be preserved during memory construction. Adjacent-turn grouping improves evidence access at matched unique-turn budgets, while wider windows do not consistently help. This motivates keeping fact-specific context local while organizing cross-session evidence separately. We propose ContextFact, which links context-preserving fact memories with source-grounded entity representations. Within sessions, it gathers the context needed to interpret each fact. Across sessions, it aligns recurring referents and revisits the source dialogue to reconstruct coherent entity representations linked to the supporting facts. At query time, ContextFact retrieves fact and entity views, reranks them independently, and uses entity-linked expansion to surface related facts; complete entity representations then provide organized cross-session evidence. With Qwen3.5-27B as the backbone, ContextFact achieves state-of-the-art performance while using only $21\%$ of the evidence tokens consumed by the strongest evaluated baseline, obtaining $86.49\%$ overall judge accuracy on LoCoMo and $91.00\%$ on LongMemEval-S. Controlled ablations support context-preserving fact boundaries and source-grounded entity reconstruction, while entity readout improves multi-hop accuracy beyond adding more facts.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T02:25:07Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jiayu Huang</name>
+    </author>
+    <author>
+      <name>Yichao Cai</name>
+    </author>
+    <author>
+      <name>Xinyu Li</name>
+    </author>
+    <author>
+      <name>Zhen Zhang</name>
+    </author>
+    <author>
+      <name>Javen Qinfeng Shi</name>
+    </author>
+  </entry>
+</feed>

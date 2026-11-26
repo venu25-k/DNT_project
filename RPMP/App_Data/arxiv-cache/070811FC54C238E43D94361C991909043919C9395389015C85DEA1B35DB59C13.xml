@@ -1,0 +1,305 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/2NuvLeTG5/DiDB8J+1CVLWN5mqg</id>
+  <title>arXiv Query: search_query=cat:cs.CL&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-24T02:54:24Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.CL&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>126023</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28669v1</id>
+    <title>Physical regime changes expose formula misuse in large language models</title>
+    <updated>2026-11-21T08:49:09Z</updated>
+    <link href="https://arxiv.org/abs/2611.28669v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28669v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) are increasingly employed for scientific computing across the Earth and environmental sciences, but problems in these fields often involve distinct physical regimes. LLMs may fail to recognize these regime-dependent constraints, applying formulas outside their domains of validity and producing plausible but physically incorrect results. We systematically investigate these failures through controlled experiments and assess whether post-training can improve regime-aware reasoning. Across 72 physical mechanisms, we find frontier LLMs frequently misapply formulas outside their regimes of validity, reducing accuracy by 13-57 percentage points. Reinforcement learning with verifiable rewards enables Qwen3.5-9B to match DeepSeek V4 Flash (284B) on regime-dependent tasks, but its effectiveness is limited by the formulas available in the base model. Combining supervised fine-tuning on a few worked examples with reinforcement learning improves accuracy by 61 percentage points, while distillation from a teacher supplied with the correct formula raises accuracy from 0% to 71%.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T08:49:09Z</published>
+    <arxiv:comment>19 pages, 9 figures, 1 table; Supplementary Information appended. Code and data: https://github.com/acodercat/AtmosRegime</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Maohao Ran</name>
+    </author>
+    <author>
+      <name>Yanting Zhang</name>
+    </author>
+    <author>
+      <name>Chendong Ma</name>
+    </author>
+    <author>
+      <name>Jun Song</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28665v1</id>
+    <title>Seeing Right, Writing Wrong: Where Short Chain-of-Thought Breaks Spatial VQA</title>
+    <updated>2026-11-21T08:45:39Z</updated>
+    <link href="https://arxiv.org/abs/2611.28665v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28665v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Asking a vision-language model (VLM) to think step by step often makes it worse at spatial questions, even though the image stays in context. We show that short chain-of-thought (CoT) turns a perception problem into a transcription problem. Once a VLM writes a spatial relation, its answer follows that sentence instead of the image, so whether CoT helps or hurts depends largely on whether the written relation is more accurate than answering directly. Studying 15 open VLMs (2B-38B) and six frontier closed models, we rule out token count, turn format, and visual forgetting in open models and trace the failure through three stages. First, writing re-weights visual cues, weakening a "lower is closer" shortcut in all 13 open models tested but also discarding valid cues, which produces false relations. Second, the written text takes over. With the model's own conclusion-removed rationale held fixed, swapping in an opposite-depth image moves the answer by 2-9 points on rendered twins (vs. up to 77 for direct answers) and by 3.0-3.4 points on average on natural photographs (vs. 20.5-69.6). Third, the concluding sentence can invert even a true relation, mainly on converse questions. Together, false relations and conclusion mis-mapping account for four in five CoT losses. Scale does not remove this bottleneck: Qwen3-VL-32B shows the same pattern. Frontier closed models are not hurt: they write relations as accurately as they answer, and three of six re-check the image after writing. The three queried with reasoning off lock in like open models, so re-grounding co-occurs with answer-turn reasoning; we identify answer-step re-grounding as the step open VLMs lack. In a single-model pilot, fine-tuning on fixed rationales with image-determined labels restores it on natural photographs. We open-sourced all our datasets and code at https://ming-zch.github.io/seeing-right-writing-wrong.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T08:45:39Z</published>
+    <arxiv:comment>46 pages, 7 figures, 46 tables; Project page: https://ming-zch.github.io/seeing-right-writing-wrong/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Chenhao Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28649v1</id>
+    <title>S-Mind: Internalizing Multi-View Geometry for Spatial Intelligence</title>
+    <updated>2026-11-21T08:22:21Z</updated>
+    <link href="https://arxiv.org/abs/2611.28649v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28649v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spatial intelligence, the ability to reason about 3D space from visual observations, becomes essential as multimodal large language models (MLLMs) move into the physical world. Beyond perceiving each view, it rests on two cornerstones of human cognition: fusing multiple views into one coherent 3D scene and mentally transforming that scene to new viewpoints as reasoning unfolds. Yet our spatial probes reveal that MLLMs largely lack both capabilities, even after spatial fine-tuning. We therefore present S-Mind, which internalizes multi-view geometry within the MLLM through a compact set of spatial tokens. It supervises these tokens to hold the fused 3D scene and re-emits them to re-express this scene from every viewpoint the reasoning adopts. Across four spatial benchmarks, S-Mind improves its Qwen3.5 backbones by up to 22.26 points and surpasses frontier general models such as GPT-6-Astra (+0.45), Kimi-K3.1-Pro (+1.97), and GLM-5.3-Flash (+7.80) in average accuracy. Moreover, the same probes confirm that it acquires both capabilities, reaching fusion and transformation accuracies of 65.11% and 82.17%, against at most 16.02% and 37.28% for the baselines. At inference, S-Mind also runs about 100x faster than a tool-based agent on the same backbone. Instilled through these spatial tokens during training, spatial capability becomes intrinsic to the backbone and persists even when the tokens are withheld, offering a promising path toward spatial intelligence in MLLMs.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T08:22:21Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Muxin Fu</name>
+    </author>
+    <author>
+      <name>Peike Yu</name>
+    </author>
+    <author>
+      <name>Guibin Zhang</name>
+    </author>
+    <author>
+      <name>Wenrui Zhou</name>
+    </author>
+    <author>
+      <name>Runze Liu</name>
+    </author>
+    <author>
+      <name>Lang Feng</name>
+    </author>
+    <author>
+      <name>Fuchao Yang</name>
+    </author>
+    <author>
+      <name>Feng Chen</name>
+    </author>
+    <author>
+      <name>Yixuan Li</name>
+    </author>
+    <author>
+      <name>Mengao Zhang</name>
+    </author>
+    <author>
+      <name>Shiying Zhang</name>
+    </author>
+    <author>
+      <name>Wen Shen</name>
+    </author>
+    <author>
+      <name>Ling Pan</name>
+    </author>
+    <author>
+      <name>Shuicheng Yan</name>
+    </author>
+    <author>
+      <name>Bo An</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28638v1</id>
+    <title>Make Position Uninformative: Exchangeable Self-Distillation Flattens the Lost-in-the-Middle Curve</title>
+    <updated>2026-11-21T07:55:44Z</updated>
+    <link href="https://arxiv.org/abs/2611.28638v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28638v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Retrieval-augmented language models answer well when the relevant document comes first or last and poorly when it sits in the middle. Some fine-tuning recipes lift the middle by lowering the start. We show how training contexts teach positional bias. With a uniform answer slot and shuffled distractors, the optimal reader ignores position. Building on this result, Exchangeable Self-Distillation (ExSD) trains a small adapter on shuffled contexts to reproduce the model's answer when it reads the answer document alone. It needs no gold answers and only a few thousand examples. On six models from 1.5B to 32B parameters, ExSD raises both average and worst-position accuracy against the frozen model, including on a held-out test split. In controlled LoRA comparisons, it significantly improves both criteria over Pos2Distill. Against CORD, mean differences are not significant, while worst-position accuracy improves significantly in the 20- and 30-document settings. ExSD also matches or beats gold-answer fine-tuning, changes behavior on other tasks far less, and transfers to unseen tasks. Head probes show greater reliance on content over position.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T07:55:44Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Qingsen Ma</name>
+    </author>
+    <author>
+      <name>Dianyun Wang</name>
+    </author>
+    <author>
+      <name>Jiahong Liu</name>
+    </author>
+    <author>
+      <name>Irwin King</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28612v1</id>
+    <title>Reducing Permutation Sensitivity in Multimodal Large Language Models via Shared Positions and Attention-Only Distillation</title>
+    <updated>2026-11-21T06:48:17Z</updated>
+    <link href="https://arxiv.org/abs/2611.28612v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28612v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we conduct a systematic study on improving permutation robustness while preserving accuracy. First, we categorize permutation bias phenomena into four representative scenarios. Then, we take the multiple-choice question answering (MCQA) dataset as an example under text-option reordering scenario to analyze the root cause of permutation bias. Based on this root cause analysis and set encoding strategy, we investigate shared positions with blocked cross-unit attention (SP-B) and extend this design to bidirectional cross-unit attention (SP-V) for modality exchange. However, these structural changes may reduce predictive accuracy. To recover model capability across different scenarios under the SP structure, an attention-only distillation from frozen native models is proposed. Shared positions reduce permutation sensitivity, and attention-only distillation improves accuracy under the shared-position structure. Across all three models, our method is comparable to or better than majority voting in macro-average all-permutation accuracy, and outperforms supervised fine-tuning by 1.95-4.20 percentage points. This work provides valuable insight into permutation bias mitigation and model capability recovery.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T06:48:17Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yifei Cheng</name>
+    </author>
+    <author>
+      <name>Xiaolin Zhang</name>
+    </author>
+    <author>
+      <name>Yu-Xuan Qiu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28589v1</id>
+    <title>CLOSE: A Calibrated Label-free Online Self-Evaluating Verifier for Object Hallucination in Vision-Language Models</title>
+    <updated>2026-11-21T05:43:32Z</updated>
+    <link href="https://arxiv.org/abs/2611.28589v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28589v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-language models frequently describe objects absent from the image because of language priors. Yet the model itself is already a strong judge of its own output: asked separately whether an object is present, it rejects 44%-62% of its hallucinations, and its yes probability reaches an AUROC of 0.90-0.95 without training. This judgment, however, is not directly usable: (1) its probabilities lack a common scale across models; (2) for the remaining 38%-56%, the model still answers yes with probabilities that overlap those of real objects, so no threshold separates them. We therefore propose CLOSE, a Calibrated Label-free Online Self-Evaluating verifier that enforces this judgment during generation. Its threshold is a quantile of a memory rather than a probability and thus depends only on ranks; the memory is cold-started from unlabeled images and updated online. A scorer self-trained on pseudo-labels from four hidden-state signals is fused with self-asking by rank to separate what self-asking leaves mixed. Refused objects are rolled back and banned through a laddered back-off, and a recognition table intercepts their reappearance under other wordings. On COCO, refusing 20% and 40% of object mentions reduces the CHAIRs of LLaVA-1.5-7B by 42% and 87% (F1 +1.9 and -6.1 points); refusing 20% and 35% reduces the reachable hallucinations of Qwen3-VL-8B (official counts minus CHAIR-script miscounts) by 79% and 96% (F1 +0.5 and -5.3). An external vocabulary further extends the check beyond the official vocabulary.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T05:43:32Z</published>
+    <arxiv:comment>41 pages (8-page main text and appendix), 25 figures, 24 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhaoxi Wang</name>
+    </author>
+    <author>
+      <name>Jiahao Lai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28586v1</id>
+    <title>MedCoast: Semantic Abstraction of Reasoning Trajectories for Test-Time Biomedical Question Answering</title>
+    <updated>2026-11-21T05:38:20Z</updated>
+    <link href="https://arxiv.org/abs/2611.28586v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28586v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Biomedical question answering often requires multi-step reasoning under limited inference budgets. While test-time search methods such as Tree-of-Thought can improve reasoning performance, directly searching over free-form language is computationally expensive and highly redundant, as many reasoning trajectories contain semantically equivalent intermediate steps expressed in different surface forms. We introduce MedCoast, an offline-to-online reasoning framework that converts sampled chain-of-thought trajectories into a compact space for structured process supervision. Offline, we recursively cluster semantically similar reasoning steps under shared prefixes to construct an abstract reasoning tree that captures recurring clinical reasoning patterns. We then derive node-level supervision from progress toward correct solutions, and train a lightweight process reward model (PRM) to evaluate partial reasoning states. At inference time, the learned critic guides test-time exploration by prioritizing promising reasoning prefixes. Across seven biomedical QA benchmarks, MedCoast often improves over self-consistency under fixed inference budgets, with gains of up to 15 points. Despite using a reward model more than 50 times smaller, MedCoast achieves performance comparable to state-of-the-art reward models in several settings, highlighting its potential for resource-constrained biomedical reasoning.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T05:38:20Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yishan Zhong</name>
+    </author>
+    <author>
+      <name>Jieru Li</name>
+    </author>
+    <author>
+      <name>Xuanzhe Ding</name>
+    </author>
+    <author>
+      <name>Shaunna Wang</name>
+    </author>
+    <author>
+      <name>Yanxin Yang</name>
+    </author>
+    <author>
+      <name>Micky C. Nnamdi</name>
+    </author>
+    <author>
+      <name>J. Ben Tamo</name>
+    </author>
+    <author>
+      <name>Yifei Wang</name>
+    </author>
+    <author>
+      <name>Yining Yuan</name>
+    </author>
+    <author>
+      <name>Benoit L. Marteau</name>
+    </author>
+    <author>
+      <name>Shaun Q. Y. Tan</name>
+    </author>
+    <author>
+      <name>Carrie Moore</name>
+    </author>
+    <author>
+      <name>Luyu Xie</name>
+    </author>
+    <author>
+      <name>Yang Xie</name>
+    </author>
+    <author>
+      <name>Wenqi Shi</name>
+    </author>
+    <author>
+      <name>May D. Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28582v1</id>
+    <title>Understanding and Mitigating the Fragility of Self-Rewarding Optimization</title>
+    <updated>2026-11-21T05:27:32Z</updated>
+    <link href="https://arxiv.org/abs/2611.28582v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28582v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Self-rewarding optimization (SRO) promises to improve language models by enabling them to generate their own reward signals. Yet when and how SRO succeeds or fails remains poorly understood. We reveal that SRO is fundamentally fragile: even seemingly benign perturbations to training prompts can corrupt the self-generated preference signal and trigger iterative collapse. We demonstrate this through two prompt-level attacks that serve as controlled stress tests: a Re-Ranking attack that concentrates training on prompts where self-reward diverges from an oracle, and a Preamble attack that learns short prefixes inflating self-reward without any gain in oracle quality. To explain why these attacks succeed, we introduce self-reward fidelity (SRF), a metric quantifying on-policy agreement between self-evaluated and oracle rewards. We show that SRF can serve as a diagnostic signal of self-supervision reliability, and that controlled SRF perturbations induce a phase-transition region: SRO improves when SRF remains sufficiently high, but collapses once SRF drops below a model- and task-dependent threshold. This analysis motivates Projection Decoupling Defense, which suppresses SRO update components along directions to which the reward generator is locally sensitive, improving SRO robustness under adversarial conditions. This work sheds light on the fragility of SRO and charts promising directions toward making it more robust.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T05:27:32Z</published>
+    <arxiv:comment>35 pages, 32 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Rongyi Zhu</name>
+    </author>
+    <author>
+      <name>Tanqiu Jiang</name>
+    </author>
+    <author>
+      <name>Fenglong Ma</name>
+    </author>
+    <author>
+      <name>Ting Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28576v1</id>
+    <title>CLASP: Deciding Structure and Claims Before Decoding for Whole-Slide Pathology Report Generation</title>
+    <updated>2026-11-21T05:16:33Z</updated>
+    <link href="https://arxiv.org/abs/2611.28576v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28576v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Whole-slide pathology report generation has advanced through stronger slide encoders, retrieved knowledge, and, recently, slide-level multimodal LLMs. However, these generators leave every report-level choice to the decoder: how long the report is, how it is organised, and which findings it states and where. On the standard PathText-BRCA benchmark, we find that these choices dominate n-gram overlap, as reports from the query's hospital selected without learning approach the state of the art, while decoders under-generate and fall back to the most frequent findings. We present CLASP, a decide-then-decode generator that makes these choices explicitly, once per slide. Before decoding, an Exemplar Structure Prior (ESP) takes the sentence plan and length from reports of image-similar cases, a Calibrated Claim Decision (CCD) selects the findings from calibrated slide posteriors, and a Claim-to-Sentence Placement (CSP) assigns each finding to a planned sentence. A Plan-Conditioned Decoder (PCD), refined by structure-anchored sequence training, then writes the report under these decisions. With 35M parameters, CLASP outperforms retrained report generators and slide-level LLMs of up to 7B parameters, matches the strongest published results, and generalises to lung cancer from unseen hospitals. Its decisions change what the reports state, not only their length, transfer to an LLM decoder, and can withhold what H&amp;E cannot show: withholding receptor status leaves 23% fewer contradictions with clinical records than the same network without decisions.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T05:16:33Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ziaullah Khan</name>
+    </author>
+    <author>
+      <name>Rashadul Islam Sumon</name>
+    </author>
+    <author>
+      <name>Md Ariful Islam Mozumder</name>
+    </author>
+    <author>
+      <name>Duc-Son Pham</name>
+    </author>
+    <author>
+      <name>Moon-Il Joo</name>
+    </author>
+    <author>
+      <name> Hee-Cheol</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28566v1</id>
+    <title>Modeling Perceived Promptness in Simultaneous Interpreting from Quality, Structure, and Timing Signals</title>
+    <updated>2026-11-21T04:47:20Z</updated>
+    <link href="https://arxiv.org/abs/2611.28566v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28566v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Simultaneous interpreting requires interpreters to convey the source accurately while keeping pace with it in real time. Timing measures such as segment-onset delay capture part of this requirement, but may not fully reflect how professional evaluators judge promptness. We investigate whether these judgments can be explained by timing alone or whether the interpreted output provides additional information. Our dataset contains 622 Chinese-English and English-Chinese segments from 16 source speeches and seven interpreters. Two senior professional interpreters rated each segment for language quality (LQ), expressiveness (EXP), and perceived latency (LAT), which we also refer to as professional promptness. On held-out source speeches, onset delay alone achieves a Pearson correlation of r = .318 with LAT ratings. Combining predicted LQ and EXP with delay improves the correlation to r = .475. Lexical and structural features provide a stronger signal, reaching r = .632 when combined with delay and r = .658 when predicted quality is also included. These results suggest that professional promptness judgments reflect properties of the interpreted output beyond when the interpreter begins speaking. The additional contribution of predicted quality over structural features, however, is modest. Although the two evaluators differ in how strongly quality relates to LAT, cross-evaluator predictions remain positively correlated with LAT ratings. The overall pattern also holds when each interpreter is held out in turn.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T04:47:20Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Ziyu Zhang</name>
+    </author>
+    <author>
+      <name>Satoshi Nakamura</name>
+    </author>
+  </entry>
+</feed>

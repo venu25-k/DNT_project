@@ -1,0 +1,47 @@
+﻿@model List<RPMP.Models.ExternalPaper>
+
+@foreach (var paper in Model)
+{
+    string shortSummary = paper.Summary != null && paper.Summary.Length > 400
+        ? paper.Summary.Substring(0, 400) + "..."
+        : paper.Summary;
+
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+            <span class="badge bg-dark mb-2">arXiv</span>
+            @if (!string.IsNullOrEmpty(paper.PrimaryCategory))
+            {
+                <span class="badge bg-secondary mb-2">@paper.PrimaryCategory</span>
+            }
+            @if (paper.LocalPaperId.HasValue)
+            {
+                <span class="badge bg-success mb-2">In the portal</span>
+            }
+
+            <h5 class="card-title">@paper.Title</h5>
+            <h6 class="card-subtitle mb-2 text-muted">
+                @paper.Authors
+                @if (paper.Published.HasValue)
+                {
+                    <span> | @paper.Published.Value.ToString("dd MMM yyyy")</span>
+                }
+            </h6>
+            <p class="card-text">@shortSummary</p>
+
+            @if (paper.LocalPaperId.HasValue)
+            {
+                <a asp-controller="Paper" asp-action="Details" asp-route-id="@paper.LocalPaperId.Value" class="btn btn-primary btn-sm">View in portal</a>
+            }
+            else
+            {
+                <form asp-controller="Explore" asp-action="Open" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@paper.ArxivId" />
+                    <button type="submit" class="btn btn-primary btn-sm">Open in portal</button>
+                </form>
+            }
+
+            <a href="@paper.AbsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">Read on arXiv</a>
+            <a href="@paper.PdfUrl" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">Open PDF</a>
+        </div>
+    </div>
+}

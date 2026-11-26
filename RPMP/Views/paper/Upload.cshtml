@@ -1,0 +1,48 @@
+﻿@model RPMP.Models.ResearchPaper
+
+@{
+    ViewData["Title"] = "Upload Paper";
+    var categories = ViewBag.Categories as List<RPMP.Models.Category>;
+}
+
+<h2>Upload Research Paper</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form asp-controller="Paper" asp-action="Upload" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="Title" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Co-Authors (optional)</label>
+        <input type="text" name="CoAuthors" class="form-control" placeholder="e.g. Murali, Ravi Kumar" maxlength="300" />
+        <div class="form-text">Separate multiple names with commas. You are listed as the main author automatically.</div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Abstract</label>
+        <textarea name="Abstract" class="form-control" rows="5" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select name="CategoryId" class="form-control" required>
+            @if (categories != null)
+            {
+                @foreach (var cat in categories)
+                {
+                    <option value="@cat.CategoryId">@cat.CategoryName</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Upload PDF</label>
+        <input type="file" name="file" class="form-control" accept=".pdf" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Paper</button>
+</form>
+
+<p class="mt-3"><a asp-controller="Paper" asp-action="MyPapers">View My Submissions</a></p>

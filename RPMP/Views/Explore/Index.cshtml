@@ -1,0 +1,194 @@
+﻿@{
+    ViewData["Title"] = "Explore Papers";
+    var topics = ViewBag.Topics as Dictionary<string, string>;
+    string query = ViewBag.Query as string;
+    string cat = ViewBag.Cat as string;
+    string sort = ViewBag.Sort as string;
+    bool loggedIn = Context.Session.GetString("UserId") != null;
+    bool nothingChosen = string.IsNullOrEmpty(query) && string.IsNullOrEmpty(cat);
+}
+
+<style>
+    .topic-strip {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.4rem;
+    }
+
+        .topic-strip .btn {
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+</style>
+
+<h2>🌍 Explore Research Papers</h2>
+<p class="text-muted">Search the whole arXiv library live. Papers are fetched only when you ask, and any paper you open joins the portal automatically.</p>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-@(TempData["MessageType"] ?? "info")">@TempData["Message"]</div>
+}
+
+@if (!loggedIn)
+{
+    <div class="alert alert-info">Log in to open a paper inside the portal, then comment, rate and save it.</div>
+}
+
+<form asp-controller="Explore" asp-action="Index" method="get" class="row g-2 mb-3">
+    <input type="hidden" name="cat" value="@cat" />
+    <div class="col-auto">
+        <input type="text" name="query" class="form-control" placeholder="Search all of arXiv, e.g. blockchain" value="@query" style="width: 320px;" />
+    </div>
+    <div class="col-auto">
+        <select name="sort" class="form-control">
+            @if (sort == "newest")
+            {
+                <option value="relevance">Most relevant</option>
+                <option value="newest" selected>Newest first</option>
+            }
+            else
+            {
+                <option value="relevance" selected>Most relevant</option>
+                <option value="newest">Newest first</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<div class="d-flex align-items-center mb-3">
+    <button type="button" id="topicLeft" class="btn btn-outline-secondary btn-sm me-2" aria-label="Scroll topics left">‹</button>
+    <div id="topicStrip" class="topic-strip flex-grow-1">
+        <a asp-controller="Explore" asp-action="Index" asp-route-query="@query" class="btn btn-sm @(string.IsNullOrEmpty(cat) ? "btn-primary" : "btn-outline-primary")">All topics</a>
+        @foreach (var topic in topics)
+        {
+            <a asp-controller="Explore" asp-action="Index" asp-route-cat="@topic.Key" asp-route-query="@query" class="btn btn-sm @(cat == topic.Key ? "btn-primary" : "btn-outline-primary")">@topic.Value</a>
+        }
+    </div>
+    <button type="button" id="topicRight" class="btn btn-outline-secondary btn-sm ms-2" aria-label="Scroll topics right">›</button>
+</div>
+
+@if (nothingChosen)
+{
+    <div class="text-center text-muted my-5">
+        <div style="font-size: 3rem;">🔎</div>
+        <h5>Pick a topic or search to fetch papers live from arXiv</h5>
+        <p>This page opens instantly. Papers are fetched only when you ask, 10 at a time.</p>
+    </div>
+}
+else
+{
+    <p id="countText" class="text-muted">Contacting arXiv...</p>
+
+    <div id="cards" data-query="@query" data-cat="@cat" data-sort="@sort"></div>
+
+    <div id="fetchStatus" class="text-center text-muted my-4"></div>
+
+    <div class="text-center my-4">
+        <button type="button" id="loadMore" class="btn btn-outline-primary" style="display:none;">Load more papers</button>
+    </div>
+}
+
+<p class="text-muted small mt-4">If arXiv is busy, this page waits and tries again by itself. Thank you to arXiv for use of its open access interoperability.</p>
+
+@section Scripts {
+    <script>
+        // Topic row: scroll the chosen topic into view, and make the arrows work.
+        (function() {
+            var strip = document.getElementById('topicStrip');
+            if (!strip) { return; }
+
+            var active = strip.querySelector('.btn-primary');
+            if (active) {
+                strip.scrollLeft = active.offsetLeft - (strip.clientWidth / 2) + (active.clientWidth / 2);
+            }
+
+            document.getElementById('topicLeft').addEventListener('click', function() {
+                strip.scrollBy({ left: -300, behavior: 'smooth' });
+            });
+
+            document.getElementById('topicRight').addEventListener('click', function() {
+                strip.scrollBy({ left: 300, behavior: 'smooth' });
+            });
+        })();
+
+        // Fetch papers live from arXiv, one batch at a time.
+        (function() {
+            var cards = document.getElementById('cards');
+            if (!cards) { return; }
+
+            var status = document.getElementById('fetchStatus');
+            var button = document.getElementById('loadMore');
+            var countText = document.getElementById('countText');
+            var nextPage = 1;
+
+            function showSpinner() {
+                status.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Fetching papers live from arXiv. This can take a few seconds...';
+            }
+
+            function showError(message) {
+                status.textContent = 'Could not load papers: ' + message + '. ';
+
+                var retry = document.createElement('button');
+                retry.type = 'button';
+                retry.className = 'btn btn-link p-0 align-baseline';
+                retry.textContent = 'Try again';
+                retry.addEventListener('click', loadPage);
+                status.appendChild(retry);
+            }
+
+            function loadPage() {
+                button.style.display = 'none';
+                showSpinner();
+
+                var params = new URLSearchParams({
+                    query: cards.dataset.query,
+                    cat: cards.dataset.cat,
+                    sort: cards.dataset.sort,
+                    page: nextPage
+                });
+
+                fetch('/Explore/Results?' + params.toString())
+                    .then(function(response) {
+                        if (!response.ok) {
+                            throw new Error(response.headers.get('X-Error') || 'the server had a problem');
+                        }
+
+                        var total = response.headers.get('X-Total-Results');
+                        return response.text().then(function(html) {
+                            return { html: html, total: total };
+                        });
+                    })
+                    .then(function(result) {
+                        if (nextPage === 1 && result.total) {
+                            countText.innerHTML = 'About <strong>' + Number(result.total).toLocaleString('en-IN') + '</strong> papers match on arXiv.';
+                        }
+
+                        if (!result.html.trim()) {
+                            status.textContent = nextPage === 1
+                                ? 'No papers found. Try different words.'
+                                : 'You have reached the end of this list.';
+                            if (nextPage === 1) { countText.textContent = ''; }
+                            return;
+                        }
+
+                        cards.insertAdjacentHTML('beforeend', result.html);
+                        nextPage++;
+                        status.innerHTML = '';
+                        button.style.display = 'inline-block';
+                    })
+                    .catch(function(error) {
+                        countText.textContent = '';
+                        showError(error.message);
+                    });
+            }
+
+            button.addEventListener('click', loadPage);
+            loadPage();
+        })();
+    </script>
+}

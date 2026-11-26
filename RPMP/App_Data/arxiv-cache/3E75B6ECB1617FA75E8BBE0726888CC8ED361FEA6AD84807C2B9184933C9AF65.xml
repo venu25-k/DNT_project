@@ -1,0 +1,600 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Od80tdzIWgwOrsq/3VZYwVxnPXE</id>
+  <title>arXiv Query: search_query=cat:cs.RO&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-21T03:48:24Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.RO&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>63074</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26617v1</id>
+    <title>One Prior, Two Dynamics: Repurposing Video Diffusion Transformers for Self-Supervised Latent Action Learning</title>
+    <updated>2026-11-19T18:58:14Z</updated>
+    <link href="https://arxiv.org/abs/2611.26617v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26617v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Videos reveal how the world changes, but rarely the actions that cause those changes. Latent action learning recovers such supervision from visual transitions, yet often learns the underlying dynamics largely from scratch. We ask whether a pretrained video generator can instead provide the prior for both inverse and forward dynamics. We introduce O$^{2}$LaF, built on a simple principle: one prior, two dynamics. We initialize both models from the same pretrained video DiT and adapt them to their distinct roles: a feed-forward transition encoder with learnable action queries for inverse dynamics, and a causal, action-conditioned video generator for forward dynamics. By controlling information access and optimizing both dynamics end-to-end through a compact bottleneck, O$^{2}$LaF learns transferable actions from unlabeled videos. Across navigation and robotic manipulation, O$^{2}$LaF sets a new state of the art in few-shot action probing and enables stronger zero-shot action transfer across visual contexts and embodiments. Beyond generative video priors, we further extend our framework to predictive representation priors such as V-JEPA2, achieving competitive performance. Our findings suggest a broader paradigm for latent-action learning: repurposing pretrained video models to discover transferable actions and predict their consequences.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T18:58:14Z</published>
+    <arxiv:comment>Project page: https://showlab.github.io/o2laf Code: https://github.com/showlab/O2LaF</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yuxin Jiang</name>
+    </author>
+    <author>
+      <name>Wenqiang Sun</name>
+    </author>
+    <author>
+      <name>Jiaqi Li</name>
+    </author>
+    <author>
+      <name>Yuchao Gu</name>
+    </author>
+    <author>
+      <name>Lvmin Zhang</name>
+    </author>
+    <author>
+      <name>Ivor Tsang</name>
+    </author>
+    <author>
+      <name>Mike Zheng Shou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26613v1</id>
+    <title>AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control</title>
+    <updated>2026-11-19T18:57:25Z</updated>
+    <link href="https://arxiv.org/abs/2611.26613v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26613v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Frontier multimodal language agents such as GPT-6 Astra have demonstrated strong capabilities in controlling robots directly via low-level numerical actions without high-level primitives. However, existing benchmarks report only episode-level success rates, which show neither how these agents succeed nor where they fail. In this paper, we present a systematic action-level analysis of frontier agents on direct robot control across 12 manipulation benchmarks. We introduce AgentRoboCritic, an intent-grounded critique framework in which the policy agent states a local intent alongside each action, and a critic evaluates the action's outcome and failure mode against this intent. Our action-level analysis demonstrates the promising capabilities of frontier agents on direct robot control, including closed-loop recovery from local execution failures, reliable semantic grounding across diverse scenes, and strong zero-shot manipulation without task-specific adaptation. It also identifies their current limitations, including task-relevant physical execution bottlenecks such as grasping and alignment, and uneven recovery across failure modes. Finally, we validate our critic on a 400-action human-annotated benchmark and release a dataset of 12,844 annotated actions alongside a fine-tuned open-source critic, Muse-Glimmer-30B, whose failure-mode accuracy rises from 32.58% to 74.24%, enabling low-cost action-level analysis.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T18:57:25Z</published>
+    <arxiv:comment>28 pages. Project page: https://adu2021.github.io/blog/AgentRoboCritic/</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Yiyang Du</name>
+    </author>
+    <author>
+      <name>Yuxuan Kuang</name>
+    </author>
+    <author>
+      <name>Qitao Zhao</name>
+    </author>
+    <author>
+      <name>Yixuan Wang</name>
+    </author>
+    <author>
+      <name>Zhanqiu Guo</name>
+    </author>
+    <author>
+      <name>Yi Xu</name>
+    </author>
+    <author>
+      <name>Xin Li</name>
+    </author>
+    <author>
+      <name>Wenbin He</name>
+    </author>
+    <author>
+      <name>Liu Ren</name>
+    </author>
+    <author>
+      <name>Chenyan Xiong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26600v1</id>
+    <title>A Tutorial on Complementarity-Based Contact Models for Robotics</title>
+    <updated>2026-11-19T18:54:07Z</updated>
+    <link href="https://arxiv.org/abs/2611.26600v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26600v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Simulating rigid-body dynamics with contact is fundamental to robotics, from motion synthesis and control to mechanism design. Many widely used simulators rely on cone complementarity formulations, whose physical assumptions and numerical solution require substantial background. While excellent surveys, monographs, and course notes exist, they mostly address computational mechanics or computer graphics or document a single simulator. To the best of our knowledge, a self-contained pedagogical treatment for robotics, bringing these formulations and their solvers together with complete derivations and a unified notation, does not yet exist. This tutorial addresses this gap by connecting rigid-body dynamics, conic optimization, and frictional contact. In particular, we explain how complementarity conditions encode non-penetration and frictional dissipation, determining separation, sticking, and sliding without prescribed contact modes. We distinguish equivalent transcriptions from convex relaxations, showing how the latter can introduce artifacts such as lift-off and creep. We examine the existence and uniqueness of motion and contact forces, including the solver's role in selecting among multiple solutions. We then compare first-order and Newton-based methods, explain regularization and proximal strategies, and discuss trade-offs between computational cost, robustness, and physical fidelity. Connections to widely used simulators, optimal control, and differentiable simulation help readers interpret simulation results, choose suitable formulations and solvers, and develop their own contact dynamics routines.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T18:54:07Z</published>
+    <arxiv:comment>32 pages, 9 figures, 3 tables, 14 algorithms</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Onur Beker</name>
+    </author>
+    <author>
+      <name>A. René Geist</name>
+    </author>
+    <author>
+      <name>Michael Posa</name>
+    </author>
+    <author>
+      <name>Marc Toussaint</name>
+    </author>
+    <author>
+      <name>Justin Carpentier</name>
+    </author>
+    <author>
+      <name>Georg Martius</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26596v1</id>
+    <title>PGX: Physically Grounded Execution for Long-Horizon Humanoid Loco-Manipulation</title>
+    <updated>2026-11-19T18:52:18Z</updated>
+    <link href="https://arxiv.org/abs/2611.26596v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26596v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robotic vision-language-action (VLA) models can execute diverse individual manipulation skills, yet they still struggle with long-horizon loco-manipulation tasks, where temporal structure, skills, and precision are tightly coupled within a monolithic model. We propose Physically Grounded Execution (PGX), a framework that offloads temporal and precision control to two classical training-free components, allowing the VLA to focus on stage-specific skill dynamics. PGX decomposes long-horizon loco-manipulation into three layers: (i) a predicate-based state machine governs task progression, using physical predicates to gate phase transitions, trigger recovery, and coordinate navigation and waiting. Shared predicate semantics connect offline demonstration segmentation, online execution, and stage-wise evaluation; (ii) VLA skills operate within active manipulation phases, with flat or stage-trained models concentrating on task-relevant actions; and (iii) world-coordinate locking (WCL) maintains spatial consistency through base station keeping, object-relative positioning, and world-anchored contact targets. We demonstrate the effectiveness of PGX with extensive experiments conducted on three simulated tasks and one real-world task using a Unitree G1 humanoid robot for long-horizon loco-manipulation, showing improvements in stage progression and task success rates. Project page is available at: https://kl-research.github.io/pgx</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T18:52:18Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Kai Lu</name>
+    </author>
+    <author>
+      <name>Chenyang Ma</name>
+    </author>
+    <author>
+      <name>Ioannis Havoutis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26565v1</id>
+    <title>PhyDEX: A Benchmark for Physical Reasoning in Vision-Language-Action Models via Dynamic Extrinsic Dexterity</title>
+    <updated>2026-11-19T18:33:43Z</updated>
+    <link href="https://arxiv.org/abs/2611.26565v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26565v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language-Action (VLA) models have advanced rapidly in language-conditioned robotic manipulation, yet existing benchmarks mainly evaluate gripper--object contact and largely ignore how objects interact with the environment through gravity, friction, inertia, and mass distribution. As a result, it remains unclear whether current policies truly understand physics or merely interpolate from their training data. We address this gap through the lens of dynamic extrinsic dexterity and introduce PhyDEX, a throwing benchmark in which a robot must infer an object's mass, center of mass, and friction to send it to a destination beyond its kinematic workspace. PhyDEX contains 35K trajectories (143 hours) across nine tasks and 100 scenes, covering uniform, irregular, and dynamic-mass objects with static, multiple, and moving destinations. All data are generated by a scalable, fully automatic pipeline that combines grasp generation, motion planning, and closed-loop throw optimization under randomized physical properties. We evaluate three representative VLAs, GR00T N1.7, DynamicVLA, and ForceVLA, and find that all achieve success rates below 3\%. Our analysis reveals two key bottlenecks: limited robustness of pretrained models, which causes most failures before the throw, and physical blindness, as providing ground-truth physical properties roughly doubles success. Experiments on a humanoid robot and in the real world show the same failure patterns. We hope PhyDEX will drive the development of physically grounded robot policies.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T18:33:43Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Hao Vo</name>
+    </author>
+    <author>
+      <name>Taisei Hanyu</name>
+    </author>
+    <author>
+      <name>Yuki Ikebe</name>
+    </author>
+    <author>
+      <name>Pham Tri Quang</name>
+    </author>
+    <author>
+      <name>Sreevenkata Anjani Tishita Godavarthi</name>
+    </author>
+    <author>
+      <name>Nghi D. Q. Bui</name>
+    </author>
+    <author>
+      <name>Daniel Sonntag</name>
+    </author>
+    <author>
+      <name>Chase Rainwater</name>
+    </author>
+    <author>
+      <name>Duy Minh Ho Nguyen</name>
+    </author>
+    <author>
+      <name>Anh Nguyen</name>
+    </author>
+    <author>
+      <name>Ngan Le</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26519v1</id>
+    <title>ACE-Brain-0.7: Learning Execution-Grounded Reasoning for Embodied Agents</title>
+    <updated>2026-11-19T17:59:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.26519v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26519v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reliable reasoning for long-horizon embodied tasks requires predictions grounded in the observed execution state. We present ACE-Brain-0.7, a 9B vision--language model that combines spatial grounding, task understanding, and progress estimation. To train the model, we curate 3.7 million question--answer pairs, drawing execution supervision from egocentric human videos, robot episodes, and simulation. These questions span different stages of an execution and connect task-level judgments with observed progress and outcomes. We then fine-tune Qwen3.5-9B on this collection together with additional task, spatial-grounding, and progress-estimation data. Across six public task-reasoning benchmarks, ACE-Brain-0.7 achieves an average score of 76.5, ahead of GPT-6 Astra at 72.7 and Claude Opus 5.5 at 73.5. Our model also leads the evaluated models in spatial grounding, averaging 75.90 across seven benchmarks and reaching 91.25 Acc@0.5 on RefCOCOg. Controlled evaluations further indicate that our task-only model makes more effective use of visual history and more accurately distinguishes execution states. Together, these results show that ACE-Brain-0.7 effectively combines spatial perception with temporal understanding, delivering strong execution-grounded reasoning and comparing favorably with closed-source models.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T17:59:37Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Yinhe Wang</name>
+    </author>
+    <author>
+      <name>Shijun Shi</name>
+    </author>
+    <author>
+      <name>Feng Pan</name>
+    </author>
+    <author>
+      <name>Tao Tao</name>
+    </author>
+    <author>
+      <name>Wei Mao</name>
+    </author>
+    <author>
+      <name>Jiangning Zhang</name>
+    </author>
+    <author>
+      <name>Zhiyao Ren</name>
+    </author>
+    <author>
+      <name>Yihang Jiao</name>
+    </author>
+    <author>
+      <name>Haoming Gu</name>
+    </author>
+    <author>
+      <name>Yunpeng Qing</name>
+    </author>
+    <author>
+      <name>Jiyu Guo</name>
+    </author>
+    <author>
+      <name>Zhi Hou</name>
+    </author>
+    <author>
+      <name>Dacheng Tao</name>
+    </author>
+    <author>
+      <name>Xiaogang Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26503v1</id>
+    <title>JARVIS: An Agent That Designs, Builds, and Tests Circuit Boards on Its Own</title>
+    <updated>2026-11-19T17:53:30Z</updated>
+    <link href="https://arxiv.org/abs/2611.26503v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26503v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Power electronics is central to the energy transition, but developing new hardware still relies on human-led design, fabrication, testing, and iteration. We present JARVIS, an embodied AI agent that autonomously closes this loop for circuit boards. JARVIS maintains machine-specific capabilities and constraints, scans its workspace using a robot-mounted 3D scanner, and constructs an executable digital twin in which it rehearses robot motions, fabrication steps, and circuit behavior before consuming materials. A single text instruction initiates the physical experiment. Using unmodified desktop equipment, the agent coordinates a robot arm, a PCB printer that deposits conductive silver ink and solder paste, and a pick-and-place machine. It verifies progress using cameras and sensors, then tests the fabricated circuit with an OPAL-RT real-time simulator and an oscilloscope. Based on the measurements, JARVIS diagnoses deviations from the design and generates a revised design in KiCad for subsequent rehearsal. In a demonstration involving a 60 Hz notch filter for grid-connected converter sensing, JARVIS completed a first-run experiment in 2 h 39 min without human intervention, achieving 50.6 dB attenuation at 60 Hz. Its digital-twin rehearsal identified five issues before fabrication, including a test criterion that would have incorrectly rejected a functioning board. During execution, the agent also resolved encountered faults autonomously. These results demonstrate an integrated agent-driven workflow for physical design, fabrication, measurement, and iterative improvement of power-electronic circuitry. To our knowledge, JARVIS is the first system in power electronics in which an agent closes the physical design-build-test-learn loop for circuit boards.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T17:53:30Z</published>
+    <arxiv:comment>19 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Shibo Zhou</name>
+    </author>
+    <author>
+      <name>Tianqi Hong</name>
+    </author>
+    <author>
+      <name>Zheng Yan</name>
+    </author>
+    <author>
+      <name>He Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26485v1</id>
+    <title>An Open-Source ROS 2 Framework for Shared Control in Surgical Teleoperation: Integrating the Haply Inverse3 with the da Vinci Research Kit</title>
+    <updated>2026-11-19T17:41:08Z</updated>
+    <link href="https://arxiv.org/abs/2611.26485v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26485v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Surgical teleoperation deprives surgeons of touch, forcing visual inference of tissue forces; the commercial platforms now restoring force feedback remain closed, preventing open research on haptic shared control. This paper provides a system contribution: it presents an open-source, ROS 2-native framework that integrates the compact, three-degree-of-freedom (3-DOF) Haply Inverse3 haptic device with the da~Vinci Research Kit (dVRK). The framework includes a novel mapping strategy that combines 3-DOF translational device input with separately tracked VerseGrip orientation into 6-DOF patient-side manipulator commands. Two virtual-fixture-inspired guidance modes serve as reference implementations to evaluate the framework in a within-subjects user study on a teleoperated hot-wire benchmark task in simulation, and the architecture is further demonstrated on physical dVRK hardware. Relative to unassisted manual control, linear guidance significantly reduced both the number of wire contacts and the task completion time, whereas the progressive-stiffness guidance produced consistent but statistically non-significant trends in the same direction. Subjective ratings of workload, agency, and satisfaction showed favorable descriptive trends for the guidance modes. The results demonstrate the feasibility of haptic shared control with a compact device coupled to the dVRK and provide an openly available, reproducible platform for future research. They further suggest that simpler linear feedback may be more robust for inexperienced operators than more complex profiles.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T17:41:08Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Balint Varga</name>
+    </author>
+    <author>
+      <name>Sebastian Fritz</name>
+    </author>
+    <author>
+      <name>Gergely Kiss</name>
+    </author>
+    <author>
+      <name>Kristof Takacs</name>
+    </author>
+    <author>
+      <name>Peter Galambos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26444v1</id>
+    <title>Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation</title>
+    <updated>2026-11-19T17:15:38Z</updated>
+    <link href="https://arxiv.org/abs/2611.26444v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26444v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Embodied intelligence aims to let robots perform complex physical tasks with human-like adaptability and reliability, which requires three complementary capabilities: history-based cognitive reasoning, precise and timely physical execution, and the composition of reasoning and execution through environmental feedback. Yet existing benchmarks either evaluate reasoning and execution within the same tasks or assess them separately without their composition, so they reveal little about whether a failure comes from reasoning, execution, or their composition. We introduce Mind2Act World, a diagnostic benchmark of 30 simulated manipulation tasks from five real-world application domains. Each task has three difficulty levels and two scene settings (Clean and Random), yielding 180 configurations. The tasks form three views: Mind tests decisions based on past observations, Act tests precise and timely execution, and Mind2Act combines both in closed-loop tasks where action outcomes guide later decisions. Comparing the three views shows whether a system lacks a capability or fails to compose capabilities it already has. A diagnosis harness further attributes the failed episodes of three representative systems to Mind, Act, or their composition and summarizes each system in a profile card. Our evaluation of multimodal agents, vision-language-action models (VLAs), and world-action models (WAMs) shows that competence in a single view does not carry over to Mind2Act tasks. Even the strongest agent succeeds in 52.7% of Mind and 39.0% of Act episodes but in only 12.0% of Mind2Act episodes. The strongest agent retains task state but struggles with sustained contact, whereas end-to-end policies execute practiced motions but retain little task state. These findings point to composing reasoning and execution through environmental feedback as the main open problem.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T17:15:38Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Yuzhi Huang</name>
+    </author>
+    <author>
+      <name>Jie Wu</name>
+    </author>
+    <author>
+      <name>Fanding Huang</name>
+    </author>
+    <author>
+      <name>Junchao Lin</name>
+    </author>
+    <author>
+      <name>Weichen Zhang</name>
+    </author>
+    <author>
+      <name>Ziyi Xiong</name>
+    </author>
+    <author>
+      <name>Yang Li</name>
+    </author>
+    <author>
+      <name>Zhengwei Xie</name>
+    </author>
+    <author>
+      <name>Zhimin Wang</name>
+    </author>
+    <author>
+      <name>Zhen Liu</name>
+    </author>
+    <author>
+      <name>Jiazhen Huang</name>
+    </author>
+    <author>
+      <name>Yuzheng Zhang</name>
+    </author>
+    <author>
+      <name>Yuche Liu</name>
+    </author>
+    <author>
+      <name>Hongyi Yang</name>
+    </author>
+    <author>
+      <name>Chen Tang</name>
+    </author>
+    <author>
+      <name>Shixiang Tang</name>
+    </author>
+    <author>
+      <name>Hakan Aktas</name>
+    </author>
+    <author>
+      <name>Adam Wu</name>
+    </author>
+    <author>
+      <name>Duo Wu</name>
+    </author>
+    <author>
+      <name>Kangye Ji</name>
+    </author>
+    <author>
+      <name>Shuzhao Xie</name>
+    </author>
+    <author>
+      <name>Huanan Liu</name>
+    </author>
+    <author>
+      <name>Weijue Bu</name>
+    </author>
+    <author>
+      <name>Chenxin Li</name>
+    </author>
+    <author>
+      <name>Xinyuan Wang</name>
+    </author>
+    <author>
+      <name>Tianyi Bai</name>
+    </author>
+    <author>
+      <name>Yinan Mao</name>
+    </author>
+    <author>
+      <name>Jiawei Wang</name>
+    </author>
+    <author>
+      <name>Minglei Li</name>
+    </author>
+    <author>
+      <name>Heng Yu</name>
+    </author>
+    <author>
+      <name>Ehsan Adeli</name>
+    </author>
+    <author>
+      <name>Minchen Li</name>
+    </author>
+    <author>
+      <name>Yong-Lu Li</name>
+    </author>
+    <author>
+      <name>Cengiz Öztireli</name>
+    </author>
+    <author>
+      <name>Huazhe Xu</name>
+    </author>
+    <author>
+      <name>Chao Yu</name>
+    </author>
+    <author>
+      <name>Jing Zhang</name>
+    </author>
+    <author>
+      <name>Shanghang Zhang</name>
+    </author>
+    <author>
+      <name>Weitao Zhou</name>
+    </author>
+    <author>
+      <name>Wenwu Zhu</name>
+    </author>
+    <author>
+      <name>Cheng Chi</name>
+    </author>
+    <author>
+      <name>Jingyan Jiang</name>
+    </author>
+    <author>
+      <name>Zhi Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.26434v1</id>
+    <title>HumanCOIN: A 12,500-Hour Dataset for Human Intent in Egocentric Manipulation</title>
+    <updated>2026-11-19T17:09:25Z</updated>
+    <link href="https://arxiv.org/abs/2611.26434v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.26434v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>First-person manipulation datasets treat the observation-action pair as the atomic unit and compress the generation and execution of an action into a policy network's weights, rendering the intent state behind the action unobservable. Human motor control research shows that intent mediates between observation and action and leaves observable traces along the intent pathway from decision to effect: gaze reaches the target before the hand, muscle load builds before contact, and cortical activity precedes the motor command. To record this pathway at scale, we present HumanCOIN, a first-person manipulation dataset built around human intent: 12,500 hours across 38 scene classes with three tiers of proxies. At the output end, the L1 attention tier (10,000 h) infers gaze from headband camera video, exposing the operator's next object of attention and reach before the hand moves. Midway, the L2 exertion tier (2,000 h) records surface EMG from armbands, making load expectations readable before execution is complete. At the origin, the L3 cognition tier (500 h) records scalp EEG, giving early readouts of task decisions and monitoring. Each tier inherits all proxies from the tiers below. The dataset further provides multi-view RGB images, depth maps and point clouds, 6-DoF head and wrist pose, and step-level action and object annotations. The controlled L3 setting additionally measures gaze, hand pose and finger kinematics directly. Clock and calibration data are released with the dataset so that any read rate can be re-aligned. The three tiers cover three stations, from visual orienting to cortical preparation, making the process behind visual-action pairs available for modeling at dataset scale. Project page: https://flagopen.github.io/HumanCOIN.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T17:09:25Z</published>
+    <arxiv:comment>41 pages, 10 figures, Project page: https://flagopen.github.io/HumanCOIN</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Shihan Wu</name>
+    </author>
+    <author>
+      <name>You Liu</name>
+    </author>
+    <author>
+      <name>Chunyu He</name>
+    </author>
+    <author>
+      <name>Minghui Qin</name>
+    </author>
+    <author>
+      <name>Longhan Jiao</name>
+    </author>
+    <author>
+      <name>Jinbang Guo</name>
+    </author>
+    <author>
+      <name>Shaoxuan Xie</name>
+    </author>
+    <author>
+      <name>Kaixi Tian</name>
+    </author>
+    <author>
+      <name>Wenjie Chen</name>
+    </author>
+    <author>
+      <name>Jingrui Pang</name>
+    </author>
+    <author>
+      <name>Yuanhang Zhang</name>
+    </author>
+    <author>
+      <name>Yichi Zhang</name>
+    </author>
+    <author>
+      <name>Miao Liu</name>
+    </author>
+    <author>
+      <name>Tengfei Pan</name>
+    </author>
+    <author>
+      <name>Yance Jiao</name>
+    </author>
+    <author>
+      <name>Yunyan Zhang</name>
+    </author>
+    <author>
+      <name>Yihang Li</name>
+    </author>
+    <author>
+      <name>Yongjian Shen</name>
+    </author>
+    <author>
+      <name>Li Liu</name>
+    </author>
+    <author>
+      <name>Kai Zhu</name>
+    </author>
+    <author>
+      <name>Chen Fang</name>
+    </author>
+    <author>
+      <name>Jianxing Chen</name>
+    </author>
+    <author>
+      <name>Sihan Liu</name>
+    </author>
+    <author>
+      <name>Xiaofeng Wang</name>
+    </author>
+    <author>
+      <name>Jie Zhao</name>
+    </author>
+    <author>
+      <name>Jing Li</name>
+    </author>
+    <author>
+      <name>Yueqi Wang</name>
+    </author>
+    <author>
+      <name>Yichen Tang</name>
+    </author>
+    <author>
+      <name>Wei Li</name>
+    </author>
+    <author>
+      <name>Zhexuan Yang</name>
+    </author>
+    <author>
+      <name>Yue Cao</name>
+    </author>
+    <author>
+      <name>Ji Zhao</name>
+    </author>
+    <author>
+      <name>Kai Wang</name>
+    </author>
+    <author>
+      <name>Dongsheng Jiang</name>
+    </author>
+    <author>
+      <name>Yongwei Wang</name>
+    </author>
+    <author>
+      <name>Wei Mu</name>
+    </author>
+    <author>
+      <name>Jiangmiao Pang</name>
+    </author>
+    <author>
+      <name>Maoqing Yao</name>
+    </author>
+    <author>
+      <name>Wenchao Ding</name>
+    </author>
+    <author>
+      <name>Zheng Zhu</name>
+    </author>
+    <author>
+      <name>Zhongpu Xia</name>
+    </author>
+    <author>
+      <name>Dalong Du</name>
+    </author>
+    <author>
+      <name>Jianwei Niu</name>
+    </author>
+    <author>
+      <name>Dahui Gao</name>
+    </author>
+    <author>
+      <name>Zhiwei Yu</name>
+    </author>
+    <author>
+      <name>Bo Lei</name>
+    </author>
+    <author>
+      <name>Huan Yang</name>
+    </author>
+    <author>
+      <name>Yonghua Lin</name>
+    </author>
+    <author>
+      <name>Tiejun Huang</name>
+    </author>
+    <author>
+      <name>Zhongyuan Wang</name>
+    </author>
+    <author>
+      <name>Guocai Yao</name>
+    </author>
+  </entry>
+</feed>

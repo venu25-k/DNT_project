@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    var stats = ViewBag.Stats as Dictionary<string, int>;
+    var recentPapers = ViewBag.RecentPapers as List<RPMP.Models.ResearchPaper>;
+    var categories = ViewBag.Categories as List<RPMP.Models.Category>;
+    var userName = Context.Session.GetString("UserName");
+}
+
+<div class="hero mb-5">
+    <h1 class="display-5">📚 Research Paper Management Portal</h1>
+    <p class="lead">
+        One place for students to submit research, faculty to review it, and everyone to discover and download approved papers, including live papers from arXiv.
+    </p>
+    @if (userName == null)
+    {
+        <a asp-controller="Account" asp-action="Register" class="btn btn-warning btn-lg me-2">Get Started</a>
+    }
+    else
+    {
+        <p class="mb-3">Welcome back, <strong>@userName</strong>!</p>
+    }
+    <a asp-controller="Search" asp-action="Index" class="btn btn-outline-light btn-lg me-2">Browse Papers</a>
+    <a asp-controller="Explore" asp-action="Index" class="btn btn-outline-light btn-lg">🌍 Explore arXiv</a>
+</div>
+
+@if (stats != null)
+{
+    <div class="row mb-5">
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <h2 class="text-primary counter" data-target="@stats["Total"]">0</h2>
+                <p class="text-muted mb-0">Papers Submitted</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h2 class="text-success counter" data-target="@stats["Approved"]">0</h2>
+                <p class="text-muted mb-0">Papers Published</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <h2 class="text-warning counter" data-target="@stats["Pending"]">0</h2>
+                <p class="text-muted mb-0">Under Review</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 mb-3">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h2 class="text-secondary counter" data-target="@stats["TotalUsers"]">0</h2>
+                <p class="text-muted mb-0">Registered Users</p>
+            </div>
+        </div>
+    </div>
+}
+
+<h4 class="section-title">How it works</h4>
+<div class="row mb-5">
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon">📤</div>
+                <h5 class="card-title">1. Submit</h5>
+                <p class="card-text">Students upload a paper with its abstract, category, co-authors and PDF.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon">🧑‍🏫</div>
+                <h5 class="card-title">2. Review</h5>
+                <p class="card-text">Faculty read each submission and approve or reject it with remarks.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon">🌍</div>
+                <h5 class="card-title">3. Explore</h5>
+                <p class="card-text">Fetch real research papers live from arXiv. Faculty and Admin can import them.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon">🔍</div>
+                <h5 class="card-title">4. Discover</h5>
+                <p class="card-text">Approved papers are searchable, downloadable and open for comments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (categories != null && categories.Count > 0)
+{
+    <h4 class="section-title">Browse by Category</h4>
+    <div class="mb-5">
+        @foreach (var cat in categories)
+        {
+            <a asp-controller="Search" asp-action="Index" asp-route-categoryId="@cat.CategoryId" class="btn btn-outline-primary btn-sm category-pill">@cat.CategoryName</a>
+        }
+    </div>
+}
+
+@if (recentPapers != null && recentPapers.Count > 0)
+{
+    <h4 class="section-title">Recently Published</h4>
+    <div class="row mb-5">
+        @foreach (var paper in recentPapers)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">@paper.CategoryName</span>
+                        @if (paper.IsExternal)
+                        {
+                            <span class="badge bg-dark mb-2">arXiv</span>
+                        }
+                        <h6 class="card-title">@paper.Title</h6>
+                        <p class="text-muted small">By @paper.DisplayAuthors</p>
+                        <a asp-controller="Paper" asp-action="Details" asp-route-id="@paper.PaperId" class="btn btn-outline-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.counter').forEach(function(el) {
+            var target = parseInt(el.getAttribute('data-target'));
+            var current = 0;
+            var increment = target / 30;
+            if (target === 0) return;
+            var timer = setInterval(function() {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current);
+                }
+            }, 30);
+        });
+    </script>
+}

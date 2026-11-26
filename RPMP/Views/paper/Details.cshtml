@@ -1,0 +1,135 @@
+﻿@model RPMP.Models.ResearchPaper
+
+@{
+    ViewData["Title"] = "Paper Details";
+    var comments = ViewBag.Comments as List<RPMP.Models.Comment>;
+    bool isAdmin = Context.Session.GetString("UserRole") == "Admin";
+    string authors = Model.DisplayAuthors;
+    string citation = Model.IsExternal
+        ? authors + ". " + Model.Title + ". arXiv. " + Model.SourceUrl
+        : authors + " (" + Model.UploadDate.Year + "). " + Model.Title + ". Research Paper Management Portal.";
+}
+
+<style>
+    @@media print {
+        header, footer, .no-print {
+            display: none !important;
+        }
+    }
+</style>
+
+<h2>@Model.Title</h2>
+
+<p class="text-muted">
+    By @authors | @Model.CategoryName | @(Model.IsExternal ? "Added" : "Submitted") @Model.UploadDate.ToString("dd MMM yyyy")
+</p>
+
+<div class="mb-3">
+    @if (Model.Status == "Approved")
+    {
+        <span class="badge bg-success">Approved</span>
+    }
+    else if (Model.Status == "Rejected")
+    {
+        <span class="badge bg-danger">Rejected</span>
+    }
+    else
+    {
+        <span class="badge bg-warning text-dark">Pending</span>
+    }
+
+    @if (Model.IsExternal)
+    {
+        <span class="badge bg-dark">arXiv</span>
+    }
+</div>
+
+<h5>Abstract</h5>
+<p>@Model.Abstract</p>
+
+<div class="mb-4 no-print">
+    <a href="@Model.FilePath" target="_blank" rel="noopener noreferrer" class="btn btn-success">@(Model.IsExternal ? "Open PDF" : "View / Download PDF")</a>
+    @if (Model.IsExternal)
+    {
+        <a href="@Model.SourceUrl" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">View on arXiv</a>
+    }
+    <button type="button" class="btn btn-outline-secondary" onclick="window.print()">Print this page</button>
+</div>
+
+@if (Model.IsExternal)
+{
+    <p class="text-muted small">
+        Imported into the portal by @Model.AuthorName from arXiv. The paper stays on arXiv and its copyright remains with its authors.
+    </p>
+}
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h6 class="card-title">Cite this paper</h6>
+        <p id="citationText" class="mb-2">@citation</p>
+        <button type="button" class="btn btn-outline-primary btn-sm no-print" id="copyCitationBtn">Copy citation</button>
+        <span id="copyMessage" class="text-success small ms-2"></span>
+    </div>
+</div>
+
+@if (Model.Status != "Pending")
+{
+    <hr />
+    <h5>Review Details</h5>
+    <p><strong>@(Model.IsExternal ? "Imported and approved by:" : "Reviewed by:")</strong> @Model.ReviewerName</p>
+    <p><strong>Review date:</strong> @(Model.ReviewDate.HasValue ? Model.ReviewDate.Value.ToString("dd MMM yyyy") : "N/A")</p>
+    @if (!string.IsNullOrEmpty(Model.Remarks))
+    {
+        <p><strong>Remarks:</strong> @Model.Remarks</p>
+    }
+    else
+    {
+        <p><strong>Remarks:</strong> <em>No remarks given.</em></p>
+    }
+}
+
+<hr />
+<h5>Comments (@(comments != null ? comments.Count : 0))</h5>
+
+<form asp-controller="Paper" asp-action="AddComment" method="post" class="mb-4 no-print">
+    <input type="hidden" name="paperId" value="@Model.PaperId" />
+    <div class="mb-2">
+        <textarea name="commentText" class="form-control" rows="3" placeholder="Share your thoughts on this paper..." required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+</form>
+
+@if (comments == null || comments.Count == 0)
+{
+    <p class="text-muted">No comments yet. Be the first to comment.</p>
+}
+else
+{
+    @foreach (var comment in comments)
+    {
+        <div class="border-bottom py-2">
+            <strong>@comment.CommenterName</strong>
+            <span class="text-muted small">@comment.CommentDate.ToString("dd MMM yyyy, h:mm tt")</span>
+            @if (isAdmin)
+            {
+                <form asp-controller="Admin" asp-action="DeleteComment" method="post" class="d-inline no-print" onsubmit="return confirm('Delete this comment?');">
+                    <input type="hidden" name="commentId" value="@comment.CommentId" />
+                    <input type="hidden" name="paperId" value="@Model.PaperId" />
+                    <button type="submit" class="btn btn-link btn-sm text-danger p-0 ms-2">Delete</button>
+                </form>
+            }
+            <p class="mb-0">@comment.CommentText</p>
+        </div>
+    }
+}
+
+@section Scripts {
+    <script>
+        document.getElementById('copyCitationBtn').addEventListener('click', function() {
+            var text = document.getElementById('citationText').innerText;
+            navigator.clipboard.writeText(text).then(function() {
+                document.getElementById('copyMessage').innerText = 'Copied!';
+            });
+        });
+    </script>
+}

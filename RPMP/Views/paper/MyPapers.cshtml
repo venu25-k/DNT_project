@@ -1,0 +1,55 @@
+﻿@model List<RPMP.Models.ResearchPaper>
+
+@{
+    ViewData["Title"] = "My Papers";
+}
+
+<h2>My Submitted Papers</h2>
+
+<p><a asp-controller="Paper" asp-action="Upload">Upload a New Paper</a></p>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>You haven't submitted any papers yet.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Upload Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var paper in Model)
+            {
+                <tr>
+                    <td>@paper.Title</td>
+                    <td>@paper.CategoryName</td>
+                    <td>@paper.UploadDate.ToString("dd MMM yyyy")</td>
+                    <td>
+                        @if (paper.Status == "Approved")
+                        {
+                            <span class="badge bg-success">Approved</span>
+                        }
+                        else if (paper.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">Rejected</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-controller="Paper" asp-action="Details" asp-route-id="@paper.PaperId" class="btn btn-outline-primary btn-sm">View Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,72 @@
+﻿@model List<RPMP.Models.ResearchPaper>
+
+@{
+    ViewData["Title"] = "Manage Papers";
+}
+
+<h2>Manage Papers</h2>
+<p class="text-muted">All papers in the portal (@Model.Count). Deleting a paper also removes its comments.</p>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-@(TempData["MessageType"] ?? "info")">@TempData["Message"]</div>
+}
+
+@if (Model.Count == 0)
+{
+    <p>No papers yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var paper in Model)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Paper" asp-action="Details" asp-route-id="@paper.PaperId">@paper.Title</a>
+                            @if (paper.IsExternal)
+                            {
+                                <span class="badge bg-dark">arXiv</span>
+                            }
+                        </td>
+                        <td>@paper.DisplayAuthors</td>
+                        <td>@paper.CategoryName</td>
+                        <td>
+                            @if (paper.Status == "Approved")
+                            {
+                                <span class="badge bg-success">Approved</span>
+                            }
+                            else if (paper.Status == "Rejected")
+                            {
+                                <span class="badge bg-danger">Rejected</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            }
+                        </td>
+                        <td>@paper.UploadDate.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <form asp-controller="Admin" asp-action="DeletePaper" method="post" onsubmit="return confirm('Delete this paper and all its comments? This cannot be undone.');">
+                                <input type="hidden" name="paperId" value="@paper.PaperId" />
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

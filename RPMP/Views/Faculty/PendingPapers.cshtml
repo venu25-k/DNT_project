@@ -1,0 +1,38 @@
+﻿@model List<RPMP.Models.ResearchPaper>
+
+@{
+    ViewData["Title"] = "Pending Papers";
+}
+
+<h2>Papers Awaiting Review</h2>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>No pending papers right now.</p>
+}
+else
+{
+    @foreach (var paper in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">@paper.Title</h5>
+                <h6 class="card-subtitle mb-2 text-muted">
+                    By @paper.AuthorName | @paper.CategoryName | Submitted @paper.UploadDate.ToString("dd MMM yyyy")
+                </h6>
+                <p class="card-text">@paper.Abstract</p>
+                <a href="@paper.FilePath" target="_blank" class="btn btn-outline-secondary btn-sm mb-3">View PDF</a>
+
+                <form asp-controller="Faculty" asp-action="Review" method="post">
+                    <input type="hidden" name="paperId" value="@paper.PaperId" />
+                    <div class="mb-2">
+                        <label class="form-label">Remarks (optional)</label>
+                        <textarea name="remarks" class="form-control" rows="2"></textarea>
+                    </div>
+                    <button type="submit" name="status" value="Approved" class="btn btn-success">Approve</button>
+                    <button type="submit" name="status" value="Rejected" class="btn btn-danger">Reject</button>
+                </form>
+            </div>
+        </div>
+    }
+}
